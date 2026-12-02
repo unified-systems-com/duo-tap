@@ -19,6 +19,16 @@
 | (none on `duo__duo_account`) | | The account spans every surface. |
 | `dcom`, `deployment.environment.*` | never a type default | They belong to the observation, not the type: a seeded design node is `design`, a collected one `configuration`; the seeding bundle stamps them per node. |
 
+## Compatibility
+
+The plugin requires tap 0.6.4 or later (`requires_tap = ">=0.6.4"`), and `identity_core` 0.2.0 or later.
+
+- **The 0.6.0 migration reset.** Tap 0.6.0 restarted every migration chain at one `0001_baseline` generated from the models, and its schema preflight refuses a plugin that carries migrations on disk with no `0001_baseline` (`req-boot-schema-floor-6` in core's `specs/spec-tap-boot-v0.md`). The plugin's pre-reset chain (`0001_initial` through `0007_history_event_time`) was deleted and replaced by one `0001_baseline`, generated from the models against tap v0.6.4 with `makemigrations duo --name baseline`; it depends on `tap_grid`'s `0002_identity_lock`, the head of core's chain at v0.6.4, which is why the floor is 0.6.4 and not 0.6.0, and it has no `replaces`. The old chain's one data migration, `0005_backfill_account_name`, filled `account_name` on applications, groups and policies written before that column existed. It seeded nothing: on a database built at the floor every such row is written with its `account_name`, so it has no fresh-install treatment and nothing replaces it (no GRIFT bundle, no boot step); its test went with it. The plugin's GRIFT (`grift/dimension.grift.json`, `grift/duo-page.grift.json`) was already its only seed and is unchanged in content.
+- **GRIFT headers.** Both bundles state spine version 2 and `batch` type version 2, the versions those types had at the 0.6.0 floor; every other type they carry is at 1.
+- **`identity_core`.** Releases before 0.2.0 carry a pre-reset chain that tap 0.6 refuses, so `depends_on` names 0.2.0 as the floor and the `ci` record pins its `v0.2.0` tag.
+- **The 0.6.4 run report.** The plugin ships no collector (`req-duo-collector` is Backlog), so the run report and the run-configuration schema change nothing here. A collector written later implements `run(self, ctx)` against tap 0.6.4's `CollectionContext` from the start.
+- **CI.** The reusable workflows (`plugin-ci`, `plugin-nightly`, `plugin-release-sbom`) are pinned to the tap v0.6.4 release commit.
+
 ## Philosophy
 
 Duo is SaaS: there is no infrastructure to model, only Duo's own object model. The corpus is the part of that model a FedRAMP 20x operator must be able to answer questions about — *who is not actually doing MFA*, *with which factors*, *under which policy*, *who can change that*, and *from what devices* — and nothing else. Duo Federal (the `federal_mfa` and `federal_access` editions) is the FedRAMP-authorized service; the account records which edition it runs because the edition decides which policy controls exist at all.
@@ -84,7 +94,7 @@ Everything Duo does happens inside an account — users are enrolled in one, app
 
 #### Implementation
 
-`tap_plugin/duo/models/duo_account.py` defines `DuoAccount(BaseModel)` with `ENTITY_TYPE = "duo__duo_account"`, `ENTITY_ICON = "duo-account"`, default dimensions none (the account spans every surface; `dcom` is stamped per observation), and fields `name`, `api_hostname`, `edition`, `helpdesk_bypass`, `lockout_threshold`, `inactive_user_expiration`. It has no free-form `configuration` field: the Admin API settings response has no reader here and can carry secret material or personal data, so only promoted columns are stored (migration `0003_drop_unused_configuration` removed it). `NATURAL_KEY = ('name',)` — Natural key: **`name`**. A design-phase account has no observed identifier, so its name is the only fact it carries. `api_hostname` is the real stable identifier; the key moves to it when `req-duo-collector` makes it observable (spec: `req-duo-account`). Two accounts with the same name would collide today — acceptable while every account on a grid is a designed one. `CONTAINMENT_EDGES = ('HOLDS_ACCOUNT_OBJECT__duo',)`. What each field means, what is deliberately left out and what populates it: `tap_plugin/duo/domain/duo_account.md`.
+`tap_plugin/duo/models/duo_account.py` defines `DuoAccount(BaseModel)` with `ENTITY_TYPE = "duo__duo_account"`, `ENTITY_ICON = "duo-account"`, default dimensions none (the account spans every surface; `dcom` is stamped per observation), and fields `name`, `api_hostname`, `edition`, `helpdesk_bypass`, `lockout_threshold`, `inactive_user_expiration`. It has no free-form `configuration` field: the Admin API settings response has no reader here and can carry secret material or personal data, so only promoted columns are stored (a pre-reset migration removed it, and the `0001_baseline` the plugin has carried since the tap 0.6.0 reset never creates it). `NATURAL_KEY = ('name',)` — Natural key: **`name`**. A design-phase account has no observed identifier, so its name is the only fact it carries. `api_hostname` is the real stable identifier; the key moves to it when `req-duo-collector` makes it observable (spec: `req-duo-account`). Two accounts with the same name would collide today — acceptable while every account on a grid is a designed one. `CONTAINMENT_EDGES = ('HOLDS_ACCOUNT_OBJECT__duo',)`. What each field means, what is deliberately left out and what populates it: `tap_plugin/duo/domain/duo_account.md`.
 
 #### Acceptance Criteria
 
@@ -483,7 +493,7 @@ The in-package `ci` boot record (`req-boot-bootstrap-ci-record`) and the tests t
 
 #### Implementation
 
-`tap_plugin/duo/boot/ci.boot.json` installs its `depends_on` closure (`identity_core`, pinned at the full commit of its `v0.1.3` tag, the `depends_on` floor) and duo and seeds its own GRIFT, offline and credential-free; the consumer flips self to editable. Tests: `test_duo_manifest.py` (validation, structure and strict), `test_duo_account.py`, `test_duo_corpus.py` (every model and edge), `test_duo_page.py` (bundle, searches over a seeded two-account estate from `tests/seed.py`, posture, server-side render).
+`tap_plugin/duo/boot/ci.boot.json` installs its `depends_on` closure (`identity_core`, pinned by `rev` and by the full commit of its `v0.2.0` tag, its first release on the tap 0.6.0 migration reset and the `depends_on` floor) and duo and seeds its own GRIFT, offline and credential-free; the consumer flips self to editable. Tests: `test_duo_manifest.py` (validation, structure and strict), `test_duo_account.py`, `test_duo_corpus.py` (every model and edge), `test_duo_page.py` (bundle, searches over a seeded two-account estate from `tests/seed.py`, posture, server-side render).
 
 #### Acceptance Criteria
 
@@ -514,7 +524,7 @@ Link a Duo user and a Duo administrator to the human they belong to, as Cartogra
 
 | ACID | Title | Status | Description | Notes |
 | --- | --- | :---: | --- | --- |
-| req-duo-person-convergence-1 | Declared On Both Account Types | Implemented | `DuoUser` and `DuoAdministrator` declare `HELD_BY_HUMAN__identity_core` to `identity_core__human` in `OUTBOUND_EDGES`, and `identity_core` is in `depends_on` with `min_version = "0.1.3"`. | `test_person_convergence_is_declared` |
+| req-duo-person-convergence-1 | Declared On Both Account Types | Implemented | `DuoUser` and `DuoAdministrator` declare `HELD_BY_HUMAN__identity_core` to `identity_core__human` in `OUTBOUND_EDGES`, and `identity_core` is in `depends_on` with `min_version = "0.2.0"` (its first release on the tap 0.6.0 migration reset). | `test_person_convergence_is_declared` |
 | req-duo-person-convergence-2 | Written Through The Service Layer | Implemented | A Duo user and an administrator each write `HELD_BY_HUMAN__identity_core` to a human with `matched_on`; an unknown property is refused. | `test_account_is_held_by_a_human` |
 | req-duo-person-convergence-3 | Shared Account Recorded | Implemented | One Duo user may be held by two humans; both edges stand. | `test_shared_account_is_recorded` |
 
