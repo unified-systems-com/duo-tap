@@ -45,7 +45,7 @@ def test_person_convergence_is_declared(model) -> None:
     manifest = tomllib.loads((PKG / "tap-plugin.toml").read_text())
     deps = {d["slug"]: d for d in manifest.get("depends_on", [])}
     # The floor is the first identity_core release that ships identity_core__human.
-    assert deps["identity_core"].get("min_version") == "0.1.3"
+    assert deps["identity_core"].get("min_version") == "0.2.0"
 
 
 @pytest.mark.django_db

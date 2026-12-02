@@ -10,6 +10,10 @@ The `/duo` page is the operator's front page for one account: the account map (i
 
 No collector yet: every node is designed (seeded by an instance plugin) until `req-duo-collector` lands.
 
+## Requirements
+
+Tap 0.6.4 or later (`requires_tap = ">=0.6.4"`) and `identity_core` 0.2.0 or later. Since the tap 0.6.0 migration reset the plugin ships one `0001_baseline` migration; a database built under an earlier duo release is reloaded, not upgraded. The spec's Compatibility section explains why.
+
 ## Read first
 
 - `specs/spec-duo-v0.md` — the spec: requirements, prior art (Cartography's Duo module, DuoHound), and what was left out.
