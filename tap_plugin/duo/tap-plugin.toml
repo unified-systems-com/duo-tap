@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.1.3" # x-release-please-version
+plugin_version = "0.2.0" # x-release-please-version
 requires_tap = ">=0.6.4"  # the 0.6.0 reset: 0001_baseline was generated against tap v0.6.4 and depends on tap_grid 0002_identity_lock, the head of core's chain at that release
 slug = "duo"
 name = "TAP Duo"
