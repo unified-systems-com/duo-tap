@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/unified-systems-com/duo-tap/compare/v0.1.3...v0.2.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires tap 0.6.4 or later; a database holding duo's pre-reset chain is reloaded, not upgraded.
+* requires tap 0.6.4 or later and identity_core 0.2.0 or later; a database built under an earlier duo release is reloaded, not upgraded.
+
+### Features
+
+* one 0001_baseline at the tap 0.6.0 floor, generated against v0.6.4 ([7860dfa](https://github.com/unified-systems-com/duo-tap/commit/7860dfacd465a3caaa356e88fc970208ba9cdeb8))
+* require tap 0.6.4; drop the pre-reset migration chain ([1c2f750](https://github.com/unified-systems-com/duo-tap/commit/1c2f7503acffb175df082644c5489bdf15a00a81))
+
 ## [0.1.3](https://github.com/unified-systems-com/duo-tap/compare/v0.1.2...v0.1.3) (2026-11-25)
 
 
