@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.2.0" # x-release-please-version
+plugin_version = "0.2.1" # x-release-please-version
 requires_tap = ">=0.7.1"  # the boot-record identity block (tap#1759) and the fleet floor (tap#1760); 0001_baseline was generated against tap v0.6.4 and depends on tap_grid 0002_identity_lock, which v0.7.1 still carries (the 0.6.0 reset)
 slug = "duo"
 name = "TAP Duo"
