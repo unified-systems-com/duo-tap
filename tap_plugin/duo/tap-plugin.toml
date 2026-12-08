@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.2.0" # x-release-please-version
-requires_tap = ">=0.6.4"  # the 0.6.0 reset: 0001_baseline was generated against tap v0.6.4 and depends on tap_grid 0002_identity_lock, the head of core's chain at that release
+requires_tap = ">=0.7.1"  # the boot-record identity block (tap#1759) and the fleet floor (tap#1760); 0001_baseline was generated against tap v0.6.4 and depends on tap_grid 0002_identity_lock, which v0.7.1 still carries (the 0.6.0 reset)
 slug = "duo"
 name = "TAP Duo"
 description = "Duo multi-factor authentication as grid vocabulary: the account, its users and groups, their authenticators (phones, hardware tokens, WebAuthn credentials, bypass codes), the protected applications and the policies they enforce, administrators and endpoints — and the /duo operator page over them."
@@ -9,7 +9,7 @@ description = "Duo multi-factor authentication as grid vocabulary: the account, 
 # identity_core's neutral human (HELD_BY_HUMAN__identity_core, declared in their OUTBOUND_EDGES). No
 # Python import; install + migrate order only.
 depends_on = [
-    { slug = "identity_core", min_version = "0.2.0", note = "Vocabulary dependency (0.2.0 is identity_core's first release on the 0.6.0 reset; earlier ones carry a pre-reset chain that tap 0.6 refuses): duo__duo_user and duo__duo_administrator declare HELD_BY_HUMAN__identity_core to identity_core__human, the one person every system's account resolves to." },
+    { slug = "identity_core", min_version = "0.2.1", note = "Vocabulary dependency (0.2.1 is identity_core's release on the tap v0.7.1 fleet floor, tap#1760; 0.2.0 was its first release on the 0.6.0 reset, and earlier ones carry a pre-reset chain that tap 0.6 refuses): duo__duo_user and duo__duo_administrator declare HELD_BY_HUMAN__identity_core to identity_core__human, the one person every system's account resolves to." },
 ]
 
 # Pure Python, no dependencies, no crypto (spec-fips.md, req-tap-plugin-manifest-v0-fips).
@@ -53,4 +53,4 @@ duo_page = "grift/duo-page.grift.json"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure (identity_core, pinned at a git commit) + self; network only to install those pinned sources, credential-free. The consumer flips self to editable."
-sha256 = "515dc1f4d49c721cd3600a483159d06c4cd523039c153e94a54148fe0da78e73"
+sha256 = "d5485fd3ea479a5edc601aeaba1b5ca06517e906db1fa49e5566f4c236be5376"

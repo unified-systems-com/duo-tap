@@ -12,7 +12,7 @@ No collector yet: every node is designed (seeded by an instance plugin) until `r
 
 ## Requirements
 
-Tap 0.6.4 or later (`requires_tap = ">=0.6.4"`) and `identity_core` 0.2.0 or later. Since the tap 0.6.0 migration reset the plugin ships one `0001_baseline` migration; a database built under an earlier duo release is reloaded, not upgraded. The spec's Compatibility section explains why.
+Tap 0.7.1 or later (`requires_tap = ">=0.7.1"`) and `identity_core` 0.2.1 or later. Since the tap 0.6.0 migration reset the plugin ships one `0001_baseline` migration; a database built under an earlier duo release is reloaded, not upgraded. The spec's Compatibility section explains why.
 
 ## Read first
 
