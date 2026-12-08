@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.2.0" # x-release-please-version
+plugin_version = "0.2.1" # x-release-please-version
 requires_tap = ">=0.7.1"  # the boot-record identity block (tap#1759) and the fleet floor (tap#1760); 0001_baseline was generated against tap v0.6.4 and depends on tap_grid 0002_identity_lock, which v0.7.1 still carries (the 0.6.0 reset)
 slug = "duo"
 name = "TAP Duo"
@@ -53,4 +53,4 @@ duo_page = "grift/duo-page.grift.json"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure (identity_core, pinned at a git commit) + self; network only to install those pinned sources, credential-free. The consumer flips self to editable."
-sha256 = "d5485fd3ea479a5edc601aeaba1b5ca06517e906db1fa49e5566f4c236be5376"
+sha256 = "1870a0e3c033dfb9ec3b5242bf045c28dbecba556ac197009c70aca7c12d4316"

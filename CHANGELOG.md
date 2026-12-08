@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/unified-systems-com/duo-tap/compare/v0.2.0...v0.2.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* raise the tap floor to v0.7.1 and identity_core to v0.2.1 (tap[#1760](https://github.com/unified-systems-com/duo-tap/issues/1760)) ([c13562a](https://github.com/unified-systems-com/duo-tap/commit/c13562a3971679ba97f40af06ed7b39d08314708))
+* raise the tap floor to v0.7.1 and identity_core to v0.2.1 (tap[#1760](https://github.com/unified-systems-com/duo-tap/issues/1760)) ([18b5af1](https://github.com/unified-systems-com/duo-tap/commit/18b5af119cb0971282eccc521ad40aff453081ed))
+
 ## [0.2.0](https://github.com/unified-systems-com/duo-tap/compare/v0.1.3...v0.2.0) (2026-12-02)
 
 
