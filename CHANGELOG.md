@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/unified-systems-com/duo-tap/compare/v0.2.1...v0.3.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires tap 0.10 and identity_core 0.3.0; tap 0.9 and earlier are no longer supported.
+
+### Bug Fixes
+
+* run on tap 0.10 ([3bd05ec](https://github.com/unified-systems-com/duo-tap/commit/3bd05ec3d0b9db3a112dd5230977d210e5078053))
+
 ## [0.2.1](https://github.com/unified-systems-com/duo-tap/compare/v0.2.0...v0.2.1) (2026-12-08)
 
 
