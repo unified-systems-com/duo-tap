@@ -11,5 +11,6 @@
   ],
   "default_dimensions": {
     "duo.surface": "authenticators"
-  }
+  },
+  "at_most_one_live_per_source": false
 }
