@@ -15,5 +15,6 @@
     "duo__duo_hardware_token",
     "duo__duo_endpoint"
   ],
-  "default_dimensions": {}
+  "default_dimensions": {},
+  "at_most_one_live_per_source": false
 }

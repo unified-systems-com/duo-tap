@@ -10,5 +10,6 @@
   ],
   "default_dimensions": {
     "duo.surface": "directory"
-  }
+  },
+  "at_most_one_live_per_source": false
 }

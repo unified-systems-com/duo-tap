@@ -39,5 +39,6 @@
         "description": "For a group policy: its position in the application's group-policy stack (Duo's group_position). Order decides which group policy wins for a user in several groups."
       }
     }
-  }
+  },
+  "at_most_one_live_per_source": false
 }

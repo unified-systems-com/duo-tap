@@ -24,5 +24,6 @@
         "description": "The federation protocol of the Duo SSO application (Duo's sso-generic is SAML, sso-oidc-generic is OIDC)."
       }
     }
-  }
+  },
+  "at_most_one_live_per_source": false
 }

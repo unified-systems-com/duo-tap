@@ -33,5 +33,6 @@
         "description": "What the client does when Duo is unreachable: `safe` lets the user in without a second factor (fail open), `secure` denies (fail closed). Configured on the client (duo_unix, the Authentication Proxy, Windows Logon), not in Duo — so it is observable only from the protected system's configuration. Absent means not observed."
       }
     }
-  }
+  },
+  "at_most_one_live_per_source": false
 }
