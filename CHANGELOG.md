@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/unified-systems-com/duo-tap/compare/v0.3.0...v0.3.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* require tap 0.10.0 ([4dc8735](https://github.com/unified-systems-com/duo-tap/commit/4dc87359fc70b3fad67c7d6af310769769dc675f))
+* require tap 0.10.0 ([e58d1cc](https://github.com/unified-systems-com/duo-tap/commit/e58d1ccb90ef41d1ddc3bd0033097600a6aaaa67))
+
 ## [0.3.0](https://github.com/unified-systems-com/duo-tap/compare/v0.2.1...v0.3.0) (2026-12-31)
 
 
