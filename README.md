@@ -12,7 +12,7 @@ No collector yet: every node is designed (seeded by an instance plugin) until `r
 
 ## Requirements
 
-Tap 0.10 (`requires_tap = ">=0.10.0-rc.1"`) and `identity_core` 0.3.0 or later. Tap 0.10 is a breaking release that boots fresh grids only. Since the tap 0.6.0 migration reset the plugin ships one `0001_baseline` migration, and tap 0.10 adds `0002_history_subject_index` on top of it; a database built under an earlier duo release is reloaded, not upgraded. The spec's Compatibility section explains why.
+Tap 0.10 (`requires_tap = ">=0.10.0"`) and `identity_core` 0.3.0 or later. Tap 0.10 is a breaking release that boots fresh grids only. Since the tap 0.6.0 migration reset the plugin ships one `0001_baseline` migration, and tap 0.10 adds `0002_history_subject_index` on top of it; a database built under an earlier duo release is reloaded, not upgraded. The spec's Compatibility section explains why.
 
 ## Read first
 
